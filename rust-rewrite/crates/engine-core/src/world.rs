@@ -15,6 +15,9 @@ pub struct World {
 
 impl World {
     /// Create an empty world with a fixed entity capacity.
+    ///
+    /// # Errors
+    /// Returns ZeroCapacity when capacity is zero.
     pub fn new(capacity: usize) -> Result<Self, WorldError> {
         if capacity == 0 {
             return Err(WorldError::ZeroCapacity);
@@ -28,6 +31,9 @@ impl World {
     }
 
     /// Allocate and register a new entity.
+    ///
+    /// # Errors
+    /// Returns CapacityReached when full, or IdentifierSpaceExhausted if IDs run out.
     pub fn spawn(&mut self) -> Result<EntityId, WorldError> {
         if self.entities.len() >= self.capacity {
             return Err(WorldError::CapacityReached {
@@ -47,6 +53,9 @@ impl World {
     }
 
     /// Remove an entity. Returns an error if the ID is not present.
+    ///
+    /// # Errors
+    /// Returns EntityNotFound when the ID is not registered in this world.
     pub fn despawn(&mut self, id: EntityId) -> Result<(), WorldError> {
         if self.entities.remove(&id) {
             Ok(())
