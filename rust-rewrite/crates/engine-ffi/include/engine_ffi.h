@@ -18,15 +18,14 @@ typedef struct EngineConfigV1 {
     uint32_t max_entities;
 } EngineConfigV1;
 
-typedef enum EngineStatus {
-    ENGINE_STATUS_OK = 0,
-    ENGINE_STATUS_INVALID_ARGUMENT = 1,
-    ENGINE_STATUS_UNSUPPORTED_ABI_VERSION = 2,
-    ENGINE_STATUS_INVALID_CONFIG = 3,
-    ENGINE_STATUS_CAPACITY_REACHED = 4,
-    ENGINE_STATUS_ENTITY_NOT_FOUND = 5,
-    ENGINE_STATUS_INTERNAL_PANIC = 255
-} EngineStatus;
+typedef int32_t EngineStatus;
+#define ENGINE_STATUS_OK ((EngineStatus)0)
+#define ENGINE_STATUS_INVALID_ARGUMENT ((EngineStatus)1)
+#define ENGINE_STATUS_UNSUPPORTED_ABI_VERSION ((EngineStatus)2)
+#define ENGINE_STATUS_INVALID_CONFIG ((EngineStatus)3)
+#define ENGINE_STATUS_CAPACITY_REACHED ((EngineStatus)4)
+#define ENGINE_STATUS_ENTITY_NOT_FOUND ((EngineStatus)5)
+#define ENGINE_STATUS_INTERNAL_PANIC ((EngineStatus)255)
 
 uint32_t engine_abi_version(void);
 EngineStatus engine_create(const EngineConfigV1* config, EngineHandle** out_handle);
