@@ -15,6 +15,12 @@ It is an experimental modernization effort, not yet the Studworks engine.
 ## Initial workspace
 
 - crates/engine-core: dependency-free foundational types and configuration.
+- crates/engine-ffi: narrow, versioned C ABI for native C/C++ integrations.
+
+The engine-core crate forbids unsafe Rust. The engine-ffi crate isolates the
+minimal raw-pointer operations required at the native ABI boundary; it does not
+inherit the workspace unsafe_code = forbid lint and documents each unsafe
+operation. Keep new unsafe functionality out of engine-core.
 
 ## Local checks
 
