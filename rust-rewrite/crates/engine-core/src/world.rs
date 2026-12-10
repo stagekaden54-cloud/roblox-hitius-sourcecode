@@ -94,13 +94,20 @@ impl std::fmt::Display for WorldError {
         match self {
             Self::ZeroCapacity => formatter.write_str("world capacity must be greater than zero"),
             Self::CapacityReached { capacity } => {
-                write!(formatter, "world entity capacity of {capacity} has been reached")
+                write!(
+                    formatter,
+                    "world entity capacity of {capacity} has been reached"
+                )
             }
             Self::IdentifierSpaceExhausted => {
                 formatter.write_str("entity identifier space has been exhausted")
             }
             Self::EntityNotFound { id } => {
-                write!(formatter, "entity {} does not exist in this world", id.get())
+                write!(
+                    formatter,
+                    "entity {} does not exist in this world",
+                    id.get()
+                )
             }
         }
     }
