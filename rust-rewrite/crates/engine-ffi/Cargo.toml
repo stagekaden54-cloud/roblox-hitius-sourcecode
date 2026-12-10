@@ -1,0 +1,17 @@
+[package]
+name = "engine-ffi"
+description = "Versioned C ABI boundary for native engine integrations"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["cdylib", "staticlib", "rlib"]
+
+[dependencies]
+engine-core = { path = "../engine-core" }
+
+# Intentionally do not inherit workspace unsafe_code = "forbid".
+# This crate isolates the small, reviewed raw-pointer boundary; engine-core
+# remains protected by its own crate-level #![forbid(unsafe_code)].
