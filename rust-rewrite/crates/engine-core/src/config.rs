@@ -44,7 +44,10 @@ impl std::fmt::Display for EngineConfigError {
     fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             Self::TickRateOutOfRange { value } => {
-                write!(formatter, "tick rate {value} is outside the supported range 1..=240")
+                write!(
+                    formatter,
+                    "tick rate {value} is outside the supported range 1..=240"
+                )
             }
             Self::EntityCapacityMustBePositive => {
                 formatter.write_str("maximum entity capacity must be greater than zero")
