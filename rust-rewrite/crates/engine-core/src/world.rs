@@ -70,14 +70,21 @@ impl World {
         self.entities.get(&id).copied()
     }
 
+    /// Iterate over transforms with IDs greater than after_id, in ascending ID order.
+    pub fn transforms_after(&self, after_id: EntityId) -> impl Iterator<Item = EntityTransform> + '_ {
+        self.entities.range((Excluded(after_id), Unbounded)).map(|(&entity_id, &transform)| {
+            EntityTransform { entity_id, transform }
+        })
+    }
+
     /// Copy transforms with IDs greater than after_id into a caller-provided
     /// slice, in ascending entity-ID order. Returns the number copied.
     #[must_use]
     pub fn copy_transforms_after(&self, after_id: EntityId, output: &mut [EntityTransform]) -> usize {
         let mut copied = 0;
-        for (&entity_id, &transform) in self.entities.range((Excluded(after_id), Unbounded)) {
+        for item in self.transforms_after(after_id) {
             if copied == output.len() { break; }
-            output[copied] = EntityTransform { entity_id, transform };
+            output[copied] = item;
             copied += 1;
         }
         copied
