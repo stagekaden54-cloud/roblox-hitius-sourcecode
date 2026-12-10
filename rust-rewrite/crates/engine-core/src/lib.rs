@@ -8,10 +8,12 @@
 pub mod config;
 pub mod error;
 pub mod ids;
+pub mod world;
 
 pub use config::{EngineConfig, EngineConfigError};
 pub use error::EngineError;
 pub use ids::EntityId;
+pub use world::{World, WorldError};
 
 #[cfg(test)]
 mod tests {
