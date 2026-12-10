@@ -1,19 +1,18 @@
 #![forbid(unsafe_code)]
 
 //! Foundational, dependency-free types for the experimental engine rewrite.
-//!
-//! This crate intentionally starts small. Subsystems should be added only after
-//! their contracts and invariants are documented and covered by tests.
 
 pub mod config;
 pub mod error;
 pub mod ids;
+pub mod transform;
 pub mod world;
 
 pub use config::{EngineConfig, EngineConfigError};
 pub use error::EngineError;
 pub use ids::EntityId;
-pub use world::{World, WorldError};
+pub use transform::{Quaternion, Transform3, Vec3};
+pub use world::{EntityTransform, World, WorldError};
 
 #[cfg(test)]
 mod tests {
@@ -26,15 +25,8 @@ mod tests {
 
     #[test]
     fn rejects_zero_tick_rate() {
-        let config = EngineConfig {
-            tick_rate_hz: 0,
-            ..EngineConfig::default()
-        };
-
-        assert_eq!(
-            config.validate(),
-            Err(EngineConfigError::TickRateOutOfRange { value: 0 })
-        );
+        let config = EngineConfig { tick_rate_hz: 0, ..EngineConfig::default() };
+        assert_eq!(config.validate(), Err(EngineConfigError::TickRateOutOfRange { value: 0 }));
     }
 
     #[test]
