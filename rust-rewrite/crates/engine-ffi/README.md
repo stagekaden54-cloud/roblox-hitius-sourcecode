@@ -18,24 +18,30 @@ and a Rust library (rlib). The matching C header is in include/engine_ffi.h.
 6. Treat every non-zero EngineStatus as a failed operation.
 7. The optional configuration pointer may be null to select defaults. Otherwise,
    struct_size must equal sizeof(EngineConfigV1), and reserved must be zero.
-8. Never allow C++ exceptions or Rust panics to cross the ABI boundary.
+8. Transform values must be finite. Rotation uses quaternion x, y, z, w order.
+9. Never allow C++ exceptions or Rust panics to cross the ABI boundary.
 
-## Current API
+## Renderer-facing data API
 
-- ABI version query
-- engine creation and destruction
-- entity spawn and despawn
-- entity count query
+- engine_entity_set_transform updates an entity's position, quaternion rotation,
+  and scale.
+- engine_world_copy_transforms copies a page of transform records into a buffer
+  owned by the caller. Records are sorted by ascending entity ID.
+- Pass after_entity_id = 0 to start at the beginning. For the next page, pass
+  the last entity_id returned by the previous page.
+- out_written reports the number of records copied. out_remaining reports the
+  number of records still available after this page.
+- A zero-capacity request is valid; out_entities may be null in that case.
+- The caller owns the output buffer. No Rust allocation or Rust-owned memory
+  crosses the ABI boundary for batch reads.
 
-The API deliberately does not expose Rust references, String, Vec, trait objects,
-enums without a fixed representation, or Rust-owned collections.
+## Performance and threading
 
-## Threading and performance
-
-A handle must currently be used from one thread at a time. Higher-level
-subsystems should batch work across this boundary rather than making thousands
-of tiny calls per frame. A future thread-safe API should use explicit ownership
-and synchronization rules instead of silently sharing this handle.
+The batch API reduces FFI crossings compared with fetching each entity one at
+a time. The first version is single-thread-affine: do not read or mutate a
+handle concurrently. The renderer should request bounded batches and reuse its
+own output buffer across frames. This API transfers transforms only; it does
+not yet include meshes, materials, visibility, animation, or GPU resources.
 
 ## Safety boundary
 
