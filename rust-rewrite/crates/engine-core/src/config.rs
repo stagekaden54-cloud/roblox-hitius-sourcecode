@@ -18,6 +18,9 @@ impl Default for EngineConfig {
 
 impl EngineConfig {
     /// Validate configuration before any subsystem is initialized.
+    ///
+    /// # Errors
+    /// Returns an error if the tick rate is outside 1..=240 or entity capacity is zero.
     pub fn validate(&self) -> Result<(), EngineConfigError> {
         if !(1..=240).contains(&self.tick_rate_hz) {
             return Err(EngineConfigError::TickRateOutOfRange {
@@ -33,7 +36,7 @@ impl EngineConfig {
     }
 }
 
-/// Reasons an EngineConfig is not usable.
+/// Reasons an `EngineConfig` is not usable.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum EngineConfigError {
     TickRateOutOfRange { value: u16 },
